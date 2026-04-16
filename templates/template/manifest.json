@@ -1,0 +1,11 @@
+{
+  "name": "Harmony.ModTemplate",
+//#if ContinuousReleases
+  "version_number": "0.0.0",
+//#else
+  "version_number": "{Version}",
+//#endif
+  "website_url": "",
+  "description": "",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+}

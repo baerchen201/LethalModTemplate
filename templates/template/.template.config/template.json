@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "baer1",
+  "classifications": ["Lethal Company", "Mod", "BepInEx", "Harmony"],
+  "identity": "baer1.LethalModTemplate",
+  "name": "Lethal Company Mod Template",
+  "shortName": ["lcmod"],
+  "sourceName": "Harmony.ModTemplate",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "preferNameDirectory": true,
+  "forms": {
+    "namespace": {
+      "identifier": "safe_namespace"
+    },
+    "classname": {
+      "identifier": "safe_name"
+    },
+    "identity": {
+      "identifier": "identity"
+    }
+  },
+  "symbols": {
+    "ModGuid": {
+      "type": "parameter",
+      "description": "The global identifier specific to your mod. (Ex. username.ModName)",
+      "datatype": "text"
+    },
+    "ModGuidGen": {
+      "type": "generated",
+      "generator": "coalesce",
+      "datatype": "text",
+      "parameters": {
+        "sourceVariableName": "ModGuid",
+        "fallbackVariableName": "name"
+      }
+    },
+    "ModGuidReplacer": {
+      "type": "generated",
+      "generator": "regex",
+      "datatype": "text",
+      "parameters": {
+        "source": "ModGuidGen",
+        "steps": [
+          {
+            "regex": "[^a-zA-Z0-9\\._\\-]+",
+            "replacement": ""
+          }
+        ]
+      },
+      "replaces": "{ModGuid}"
+    },
+    "NamespaceReplacer": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "namespace",
+      "replaces": "Harmony._ModTemplate"
+    },
+    "ClassnameReplacer": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "classname",
+      "replaces": "Harmony__ModTemplate",
+      "fileRename": "Harmony__ModTemplate"
+    },
+    "IdentityReplacer": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "identity",
+      "replaces": "{Product}"
+    },
+    "ContinuousReleases": {
+      "type": "parameter",
+      "description": "Whether to use continuous releases",
+      "datatype": "bool",
+      "defaultValue": "false"
+    },
+    "Version": {
+      "type": "parameter",
+      "description": "The initial version of your mod, in semantic versioning. (Ex. 1.0.0)",
+      "datatype": "text",
+      "defaultValue": "1.0.0",
+      "replaces": "{Version}",
+      "isEnabled": "ContinuousReleases != true"
+    }
+  },
+  "sources": [
+    {
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        ".template.config/**/*",
+        "**/*.filelist",
+        "**/*.lock.json",
+        "**/*.cmd",
+        "**/*.sh",
+        "**/*.user"
+      ]
+    }
+  ]
+}

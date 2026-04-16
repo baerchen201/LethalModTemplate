@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <PackageVersion>1.0.0</PackageVersion>
+    <PackageId>baer1.LethalModTemplate</PackageId>
+    <PackageProjectUrl>https://github.com/baerchen201/LethalModTemplate</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/baerchen201/LethalModTemplate.git</RepositoryUrl>
+    <Title>Lethal Company Mod Template</Title>
+    <Authors>baer1</Authors>
+    <Description>Custom Lethal Company Mod Template (for personal use)</Description>
+    <PackageTags>dotnet-new;templates</PackageTags>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <NoWarn>NU5128</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="templates\**\*" Exclude="template\*\bin\**;template\*\obj\**" />
+    <Compile Remove="**\*" />
+  </ItemGroup>
+</Project>

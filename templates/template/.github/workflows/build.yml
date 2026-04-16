@@ -1,0 +1,17 @@
+on:
+  push:
+#if ContinuousReleases
+    branches:
+      - main
+#else
+    tags:
+      - "*"
+#endif
+name: "Build and upload release"
+concurrency:
+  group: "${{ github.repository }}-${{ github.workflow }}"
+jobs:
+  build:
+    uses: baerchen201/LethalModBuilder/.github/workflows/build.yml@main
+    permissions:
+      contents: write
