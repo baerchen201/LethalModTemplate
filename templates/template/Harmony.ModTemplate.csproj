@@ -24,10 +24,6 @@
         </RestoreAdditionalProjectSources>
   </PropertyGroup>
   <PropertyGroup>
-    <!-- Disable Publicizer Warnings -->
-    <NoWarn>$(NoWarn);CS0436</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>embedded</DebugType>
     <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
@@ -36,7 +32,7 @@
     <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
     <PackageReference
       Include="BepInEx.AssemblyPublicizer.MSBuild"
-      Version="0.4.1"
+      Version="0.4.3"
       PrivateAssets="all"
     />
     <PackageReference Include="BepInEx.Core" Version="5.*" PrivateAssets="all" />
