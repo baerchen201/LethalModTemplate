@@ -9,24 +9,18 @@ public class Harmony__ModTemplate : BaseUnityPlugin
 {
     public static Harmony__ModTemplate Instance { get; private set; } = null!;
     internal static new ManualLogSource Logger { get; private set; } = null!;
-    internal static Harmony? Harmony { get; set; }
+    internal static Harmony Harmony = null!;
 
     private void Awake()
     {
         Logger = base.Logger;
         Instance = this;
 
-        Patch();
+        Harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
+        Logger.LogDebug("Patching...");
+        Harmony.PatchAll();
+        Logger.LogDebug("Finished patching!");
 
         Logger.LogInfo($"{MyPluginInfo.PLUGIN_GUID} v{MyPluginInfo.PLUGIN_VERSION} has loaded!");
-        return;
-
-        void Patch()
-        {
-            Harmony ??= new Harmony(MyPluginInfo.PLUGIN_GUID);
-            Logger.LogDebug("Patching...");
-            Harmony.PatchAll();
-            Logger.LogDebug("Finished patching!");
-        }
     }
 }
