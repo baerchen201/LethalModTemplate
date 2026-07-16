@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageType>Template</PackageType>
-    <PackageVersion>1.0.1</PackageVersion>
+    <PackageVersion>1.1.0</PackageVersion>
     <PackageId>baer1.LethalModTemplate</PackageId>
     <PackageProjectUrl>https://github.com/baerchen201/LethalModTemplate</PackageProjectUrl>
     <RepositoryUrl>https://github.com/baerchen201/LethalModTemplate.git</RepositoryUrl>
